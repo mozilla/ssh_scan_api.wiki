@@ -63,7 +63,6 @@ Deletes the scan with their specific `uuid`.
 
 Parameters:
 * `uuid` (required), which is the uuid for a given scan
-* `worker_id` (required), which is the unique id for a given worker instance
 
 Returns:
 * A JSON document indicating if the uuid is not found
@@ -107,6 +106,25 @@ Returns:
 
 Examples:
 * `/api/v1/work/results?worker_id=worker_id_string`
+
+### `stats`
+
+**API Call:** `stats` <br>
+**API Method:** `GET`
+
+Returns the current statistics. 
+
+Parameters: `None`
+
+Returns:
+```json 
+{ "items_queued" : "Number of items queued",
+  "avg_requests_per_min" : "Average of the requests per minute", 
+  "requests_per_min" : "Requests per minute" } 
+```
+
+Examples:
+* `/api/v1/stats`
 
 ### `__version__`
 
