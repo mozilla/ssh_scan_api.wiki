@@ -33,7 +33,7 @@ First, make sure you follow the project's README.md and have a source checkout o
 **6. When the scan is completed you can perform a REST request to return the scan result.**
 
     **With authentication disabled (default)**
-    $ curl -k https://sshscan.rubidus.com/api/v1/scan/results?uuid=80ec9e08-2019-4998-8670-2ff7a1063245
+    $ curl -k http://127.0.0.1:8000/api/v1/scan/results?uuid=80ec9e08-2019-4998-8670-2ff7a1063245
 
 The response to the curl request will be equivalent to the content found in https://github.com/mozilla/ssh_scan/blob/master/examples/github.com.json, but will contain the content for the server you scanned.
 
