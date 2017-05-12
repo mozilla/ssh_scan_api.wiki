@@ -1,3 +1,5 @@
+WARNING: these numbers were based on versions of ssh_scan when the gem update checking code was part of each individual scan, which slowed things down significantly.  These numbers are outdated until this warning is removed.  Rule of thumb is 1 scan == 1 second (roughly) vs. the previous expecation of about 3 seconds per scan.
+
 This document will describe the theoretical expectation vs. real-life performance testing expectations.
 
 Based on some basic observation, we would expect a worker to complete a given scan of a live SSH service in about ~3 seconds.  So, being extremely naive of any other components, we might expect service throughput to be something like this...
