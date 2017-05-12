@@ -1,4 +1,4 @@
-**WARNING**: these numbers were based on versions of ssh_scan when the gem update checking code was part of each individual scan, which slowed things down significantly.  These numbers are outdated until this warning is removed.  Rule of thumb is 1 scan == 1 second (roughly) vs. the previous expecation of about 3 seconds per scan.
+**WARNING (May 12, 2017)**: these numbers were based on versions of ssh_scan when the gem update checking code was part of each individual scan, which slowed things down significantly.  These numbers are outdated until this warning is removed.  Rule of thumb is 1 scan == 1 second (roughly) vs. the previous expecation of about 3 seconds per scan.
 
 This document will describe the theoretical expectation vs. real-life performance testing expectations.
 
