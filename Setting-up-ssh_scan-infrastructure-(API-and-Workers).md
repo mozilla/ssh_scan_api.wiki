@@ -16,26 +16,21 @@ First, make sure you follow the project's README.md and have a source checkout o
 
 **3. At this point, assuming the worker(s) can talk to the api, the worker(s) will begin polling the API for jobs available in the background.**
 
-**4. You can now task a scan to the API via simple curl request...**
+**4. You can now task a scan to the API using the client in examples/client.py**
 
-    **With authentication disabled (default)**    
-    $ curl -k -X POST http://127.0.0.1:8000/api/v1/scan?target=ssh.mozilla.com
-    {"uuid":"80ec9e08-2019-4998-8670-2ff7a1063245"}
+Note: make sure you edit the target to scan and the API server to point to your local instance.
 
-**5. The uuid you're getting back is the unique identifier for the scan.  If you look at STDOUT for the worker process, you will see that one of your workers has picked up the job, performed the scan, and posted the results back to the API.**
-
-    I, [2016-12-16T15:38:05.653737 #49586]  INFO -- : No jobs available (waiting 5 seconds)
-    I, [2016-12-16T15:38:10.660099 #49586]  INFO -- : Started job: 26f20433-d8df-4ce3-b587-6fdc1dda5ea2
-    I, [2016-12-16T15:38:13.452838 #49586]  INFO -- : Completed job: 26f20433-d8df-4ce3-b587-6fdc1dda5ea2
-    I, [2016-12-16T15:38:13.457450 #49586]  INFO -- : Posted job: 26f20433-d8df-4ce3-b587-6fdc1dda5ea2
-    I, [2016-12-16T15:38:13.459702 #49586]  INFO -- : No jobs available (waiting 5 seconds)
-
-**6. When the scan is completed you can perform a REST request to return the scan result.**
-
-    **With authentication disabled (default)**
-    $ curl -k http://127.0.0.1:8000/api/v1/scan/results?uuid=80ec9e08-2019-4998-8670-2ff7a1063245
-
-The response to the curl request will be equivalent to the content found in https://github.com/mozilla/ssh_scan/blob/master/examples/github.com.json, but will contain the content for the server you scanned.
+$ python examples/client.py
+[+] Submitting scan request for ssh.mozilla.com
+[+] Got 200 OK {"uuid":"6b280244-6d76-4fdd-ae8f-1929194e4b4e"}
+[+] Checking for scan results
+[+] Backing off for a half sec to let scan to complete
+[+] Checking for scan results
+[+] Backing off for a half sec to let scan to complete
+[+] Checking for scan results
+[+] Backing off for a half sec to let scan to complete
+[+] Checking for scan results
+{"ssh_scan_version":"0.0.21","ip":"63.245.214.149","port":"22","server_banner":"SSH-2.0-OpenSSH_6.6.1","ssh_version":2.0,"os":"unknown","os_cpe":"o:unknown","ssh_lib":"openssh","ssh_lib_cpe":"a:openssh:openssh:6.6.1","cookie":"33443e00b3a57ccf152e5a6bf93ec77b","key_algorithms":["curve25519-sha256@libssh.org","ecdh-sha2-nistp256","ecdh-sha2-nistp384","ecdh-sha2-nistp521","diffie-hellman-group-exchange-sha256","diffie-hellman-group-exchange-sha1","diffie-hellman-group14-sha1","diffie-hellman-group1-sha1"],"server_host_key_algorithms":["ssh-rsa","ecdsa-sha2-nistp256","ssh-ed25519"],"encryption_algorithms_client_to_server":["aes128-ctr","aes192-ctr","aes256-ctr","arcfour256","arcfour128","aes128-gcm@openssh.com","aes256-gcm@openssh.com","chacha20-poly1305@openssh.com","aes128-cbc","3des-cbc","blowfish-cbc","cast128-cbc","aes192-cbc","aes256-cbc","arcfour","rijndael-cbc@lysator.liu.se"],"encryption_algorithms_server_to_client":["aes128-ctr","aes192-ctr","aes256-ctr","arcfour256","arcfour128","aes128-gcm@openssh.com","aes256-gcm@openssh.com","chacha20-poly1305@openssh.com","aes128-cbc","3des-cbc","blowfish-cbc","cast128-cbc","aes192-cbc","aes256-cbc","arcfour","rijndael-cbc@lysator.liu.se"],"mac_algorithms_client_to_server":["hmac-md5-etm@openssh.com","hmac-sha1-etm@openssh.com","umac-64-etm@openssh.com","umac-128-etm@openssh.com","hmac-sha2-256-etm@openssh.com","hmac-sha2-512-etm@openssh.com","hmac-ripemd160-etm@openssh.com","hmac-sha1-96-etm@openssh.com","hmac-md5-96-etm@openssh.com","hmac-md5","hmac-sha1","umac-64@openssh.com","umac-128@openssh.com","hmac-sha2-256","hmac-sha2-512","hmac-ripemd160","hmac-ripemd160@openssh.com","hmac-sha1-96","hmac-md5-96"],"mac_algorithms_server_to_client":["hmac-md5-etm@openssh.com","hmac-sha1-etm@openssh.com","umac-64-etm@openssh.com","umac-128-etm@openssh.com","hmac-sha2-256-etm@openssh.com","hmac-sha2-512-etm@openssh.com","hmac-ripemd160-etm@openssh.com","hmac-sha1-96-etm@openssh.com","hmac-md5-96-etm@openssh.com","hmac-md5","hmac-sha1","umac-64@openssh.com","umac-128@openssh.com","hmac-sha2-256","hmac-sha2-512","hmac-ripemd160","hmac-ripemd160@openssh.com","hmac-sha1-96","hmac-md5-96"],"compression_algorithms_client_to_server":["none","zlib@openssh.com"],"compression_algorithms_server_to_client":["none","zlib@openssh.com"],"languages_client_to_server":[],"languages_server_to_client":[],"hostname":"ssh.mozilla.com","auth_methods":["publickey"],"fingerprints":{"rsa":{"known_bad":"false","md5":"17:97:3a:64:83:4e:4f:fd:5d:d1:f5:fc:d5:9a:fb:15","sha1":"01:89:8a:f1:07:52:47:54:a5:58:99:77:23:0b:63:a5:d8:07:80:12","sha256":"23:4e:2e:30:8e:bd:bb:ae:65:55:57:a9:df:70:8c:c6:ac:48:18:f7:a0:3b:1e:ba:aa:c2:f4:d4:e6:f4:4b:6a"}},"start_time":"2017-05-26 14:03:46 +0000","end_time":"2017-05-26 14:03:47 +0000","scan_duration_seconds":1.577025273,"duplicate_host_key_ips":[],"compliance":{"policy":"Mozilla Modern","compliant":false,"recommendations":["Remove these key exchange algorithms: diffie-hellman-group-exchange-sha1, diffie-hellman-group14-sha1, diffie-hellman-group1-sha1","Remove these MAC algorithms: hmac-md5-etm@openssh.com, hmac-sha1-etm@openssh.com, umac-64-etm@openssh.com, hmac-ripemd160-etm@openssh.com, hmac-sha1-96-etm@openssh.com, hmac-md5-96-etm@openssh.com, hmac-md5, hmac-sha1, umac-64@openssh.com, hmac-ripemd160, hmac-ripemd160@openssh.com, hmac-sha1-96, hmac-md5-96","Remove these encryption ciphers: arcfour256, arcfour128, aes128-cbc, 3des-cbc, blowfish-cbc, cast128-cbc, aes192-cbc, aes256-cbc, arcfour, rijndael-cbc@lysator.liu.se"],"references":["https://wiki.mozilla.org/Security/Guidelines/OpenSSH"],"grade":"D"}}
 
 You now have a working infrastructure, but you may want to add a couple things to make things just a little nicer with authentication and SSL/TLS termination w/ nginx.
 
