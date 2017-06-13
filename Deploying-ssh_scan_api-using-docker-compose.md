@@ -6,16 +6,16 @@ This page describes how to setup your own ssh_scan_api infrastructure...
 * docker-compose
 
 
-**Clone the ssh_scan_api repo**
+**Clone the git repo**
 
     $ git clone https://github.com/mozilla/ssh_scan_api.git
     $ cd ssh_scan_api
 
-**Stand up the environment with docker-compose**
+**Stand up the environment**
 
     $ docker-compose up
 
-**Use examples/client.py API client in a different terminal to run a test scan**
+**Run a test scan**
 
     $ python examples/client.py
 
