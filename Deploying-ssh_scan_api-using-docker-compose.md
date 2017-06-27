@@ -1,4 +1,4 @@
-This page describes how to setup your own ssh_scan_api infrastructure using the docker deployment strategy...
+This page describes how to setup your own ssh_scan_api infrastructure using the docker deployment strategy.
 
 **Requirements**
 
