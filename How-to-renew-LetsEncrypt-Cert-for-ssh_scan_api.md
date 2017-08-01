@@ -2,7 +2,7 @@ I was going to forget this -or- it would be lost to shell history...
 
 **Step 1 (run this)**
 
-`service nginx stop && letsencrypt renew && service nginx stop`
+`service nginx stop && letsencrypt renew && service nginx start`
 
 **Step 2 (party)**
 
