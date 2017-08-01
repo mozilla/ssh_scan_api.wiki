@@ -1,0 +1,3 @@
+I was going to forget this -or- it would be lost to shell history...
+
+`service nginx stop && letsencrypt renew && service nginx stop`
