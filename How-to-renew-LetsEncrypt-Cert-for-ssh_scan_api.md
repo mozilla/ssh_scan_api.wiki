@@ -1,8 +1,8 @@
 I was going to forget this -or- it would be lost to shell history...
 
-**Step 1 (run this)**
+**Step 1 ([run this](https://github.com/mozilla/ssh_scan_api/blob/master/cron/update_cert.sh))**
 
-`service nginx stop && letsencrypt renew && service nginx start`
+`cron/update_cert.sh`
 
 **Step 2 (party)**
 
