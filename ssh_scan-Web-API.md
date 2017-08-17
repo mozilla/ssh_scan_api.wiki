@@ -118,9 +118,22 @@ Parameters: `None`
 
 Returns:
 ```json 
-{ "items_queued" : "Number of items queued",
-  "avg_requests_per_min" : "Average of the requests per minute", 
-  "requests_per_min" : "Requests per minute" } 
+{
+  "SCAN_STATES":{
+    "QUEUED":0,
+    "RUNNING":23,
+    "ERRORED":2426,
+    "COMPLETED":2546
+  },
+  "QUEUED_MAX_AGE":0,
+  "GRADE_REPORT":{
+    "A":326,
+    "B":74,
+    "C":382,
+    "D":977,
+    "F":996
+   }
+}
 ```
 
 Examples:
