@@ -135,6 +135,10 @@ Returns:
    }
 }
 ```
+Additional Notes:
+* SCAN_STATES describe the quantity of scans in any one state (QUEUED, RUNNING, ERRORED, COMPLETED)
+* QUEUE_MAX_AGE describes the age in seconds of the oldest item in QUEUED state.  This is a good item to monitor to ensure that the queues don't get backed up or to identify an abuse scenario.
+* GRADE_REPORT describes the histogram of the grade distribution for all scans in which we have enough information to determine a grade.
 
 Examples:
 * `/api/v1/stats`
