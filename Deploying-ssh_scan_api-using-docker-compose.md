@@ -15,7 +15,7 @@ This page describes how to setup your own ssh_scan_api infrastructure using the 
 
 **Stand up the environment**
 
-    $ docker-compose up
+    $ sudo docker-compose up
 
 **Run a test scan**
 
