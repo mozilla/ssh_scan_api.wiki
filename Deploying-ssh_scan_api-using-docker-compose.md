@@ -6,6 +6,7 @@ This page describes how to setup your own ssh_scan_api infrastructure using the 
 * docker-compose (latest version)
 * 64bit OS (Mac/Linux)
 * python, pip, and python requests module (this for the python client example to work)
+* jq (this is merely to make the JSON output prettier on command-line and easy to read)
 
 **Clone the git repo**
 
@@ -19,6 +20,7 @@ This page describes how to setup your own ssh_scan_api infrastructure using the 
 
 **Run a test scan**
 
-    $ python examples/client.py
+    $ python examples/client.py # raw json output
+    $ python examples/client.py | jq # parsed json output
 
 That's it!  Your API should be listening on http://127.0.0.1:8000 now.  You may choose to throw NGINX or another HTTP server in front of the API to provide TLS termination for a production install, but really that's up to you.  An example of the NGINX configuration we use in production can be found [here](https://github.com/mozilla/ssh_scan_api/blob/master/nginx/example.conf)
