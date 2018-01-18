@@ -54,36 +54,6 @@ Returns:
 Examples:
 * `/api/v1/scan/results?uuid=uuid_string`
 
-### `scan/results/delete`
-
-**API Call:** `scan/results/delete/uuid` <br>
-**API Method:** `POST`
-
-Deletes the scan with their specific `uuid`.
-
-Parameters:
-* `uuid` (required), which is the uuid for a given scan
-
-Returns:
-* A JSON document indicating if the uuid is not found
-```json  
-{"deleted": false}
-```
-Examples:
-* `/api/v1/scan/results/delete/uuid`
-
-### `scan/results/delete`
-
-**API Call:** `scan/results/delete/all` <br>
-**API Method:** `GET`
-
-Deletes all of the scans from the database.
-
-Parameters: `None`
-
-Examples:
-* `/api/v1/scan/results/delete/all`
-
 ### `work`
 
 **API Call:** `work` <br>
