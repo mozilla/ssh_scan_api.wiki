@@ -2,13 +2,16 @@ This page describes how to setup your own ssh_scan_api infrastructure using the 
 
 **Requirements**
 
-* docker
-* docker-compose
+* docker (latest version)
+* docker-compose (latest version)
+* 64bit OS (Mac/Linux)
+* python, pip, and python requests module (this for the python client example to work)
 
 **Clone the git repo**
 
     $ git clone https://github.com/mozilla/ssh_scan_api.git
     $ cd ssh_scan_api
+    $ git checkout master
 
 **Stand up the environment**
 
