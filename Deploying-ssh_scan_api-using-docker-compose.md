@@ -16,7 +16,7 @@ This page describes how to setup your own ssh_scan_api infrastructure using the 
 
 **Stand up the environment**
 
-    $ sudo docker-compose up
+    $ sudo docker-compose up -d
 
 **Setup the Database (one time only, use test env from workstation and development env from within the api container, your choice)**
 
