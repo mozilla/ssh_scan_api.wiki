@@ -18,6 +18,11 @@ This page describes how to setup your own ssh_scan_api infrastructure using the 
 
     $ sudo docker-compose up
 
+**Setup the Database (one time only, use test env from workstation)**
+
+    $ RACK_ENV=test rake db:create
+    $ RACK_ENV=test rake db:migrate
+
 **Run a test scan**
 
     $ python examples/client.py # raw json output
