@@ -18,7 +18,7 @@ This page describes how to setup your own ssh_scan_api infrastructure using the 
 
 Terminal 1
 
-    $ docker-compose up database
+    $ docker-compose up -d database
 
 Terminal 2
 
