@@ -41,3 +41,11 @@ That's it!  Your API should be listening on http://127.0.0.1:8000 now.  You may 
 Often times you want want to run reports or do research on your install.  You can access psql inside the container by using this command...
 
 `docker exec -ti sshscanapi_database_1 psql -U sshobs ssh_observatory`
+
+** Scaling your worker pool **
+
+You may find that one worker isn't enough to keep up with your scan load.  You can scale N workers by simply running the following command...
+
+`docker-compose up -d --scale worker=3`
+
+The above command will scale your workers to 3.
