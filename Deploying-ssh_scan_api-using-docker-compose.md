@@ -14,14 +14,20 @@ This page describes how to setup your own ssh_scan_api infrastructure using the 
     $ cd ssh_scan_api
     $ git checkout master
 
-**Stand up the environment**
-
-    $ sudo docker-compose up -d
-
 **Setup the Database (one time only, use test env from workstation and development env from within the api container, your choice)**
+
+Terminal 1
+
+    $ docker-compose up database
+
+Terminal 2
 
     $ RACK_ENV=test rake db:create
     $ RACK_ENV=test rake db:migrate
+
+**Stand up the environment**
+
+    $ docker-compose up -d
 
 **Run a test scan**
 
