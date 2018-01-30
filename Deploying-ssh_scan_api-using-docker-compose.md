@@ -42,7 +42,7 @@ Often times you want want to run reports or do research on your install.  You ca
 
 `docker exec -ti sshscanapi_database_1 psql -U sshobs ssh_observatory`
 
-** Scaling your worker pool **
+**Scaling your worker pool**
 
 You may find that one worker isn't enough to keep up with your scan load.  You can scale N workers by simply running the following command...
 
